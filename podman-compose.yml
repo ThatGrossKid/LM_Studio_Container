@@ -1,0 +1,23 @@
+services:
+  lmstudio:
+    image: localhost/lmstudio-ubi10:latest
+    container_name: lm_studio_pod
+    devices:
+      - /dev/fuse
+      - nvidia.com/gpu=all
+    environment:
+      - DISPLAY=$DISPLAY
+      - XAUTHORITY=/tmp/.Xauthority
+    volume:
+      - ${HOME}/ContainerFiles/storage/lmstudio-models:/root/.cache/lm-studio
+      - /run/dbus:/run/dbus:ro \
+      - /run/dbus/system_bus_socket:/run/dbus/system_bus_socket
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro \
+      - $HOME/.Xauthority:/tmp/.Xauthority:ro \
+    security-opt:
+      - label=disable
+      - seccomp=unconfined
+    cap-add:
+      - SYS_ADMIN
+    restart: always
+
